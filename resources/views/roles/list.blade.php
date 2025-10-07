@@ -13,7 +13,6 @@
             <x-message></x-message>
         </div>
     </div>
-
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <table class="border w-full">
@@ -21,7 +20,7 @@
                     <tr>
                         <th class="py-2 px-2 border-b border-gray-300">#</th>
                         <th class="py-2 px-2 border-b border-gray-300">Name</th>
-                        <th class="py-2 px-2 border-b border-gray-300">Permission</th>
+                        <th class="py-2 px-2 text-start border-b border-gray-300">Permission</th>
                         <th class="py-2 px-2 border-b border-gray-300">Create At</th>
                         <th class="py-2 px-2 border-b border-gray-300">Action</th>
                     </tr>
@@ -31,26 +30,24 @@
                         <tr>
                             <td class="py-2 px-2 border-b border-gray-300 text-center">{{ $role->id }}</td>
                             <td class="py-2 px-2 border-b border-gray-300 text-center">{{ $role->name }}</td>
-                            <td class="py-2 px-2 border-b border-gray-300 text-center">{{ $role->permissions->pluck('name')->implode(' , ') }}</td>
+                            <td class="py-2 px-2 border-b text-start border-gray-300 text-center">{{ $role->permissions->pluck('name')->implode(' , ') }}</td>
                             <td class="py-2 px-2 border-b border-gray-300 text-center">
-                                {{ $role->created_at->format('d-M-Y') }}</td>
-                            <td class="py-2 px-2 border-b border-gray-300 text-center">
+                                {{ $role->created_at->format('d-Y') }}</td>
+                           @can('edit roles')
+                            <td class="py-2 px-2 flex gap-1 border-b border-gray-300 text-center">
                                 <a href="{{ route('roles.edit',$role->id) }}"
                                     class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-2 rounded-md">Edit</a>
                                 <a href="javascript:void(0);" onclick="deleteRole({{ $role->id }})"
                                     class="bg-red-500 hover:bg-red-600 text-white py-2 px-2 rounded-md">Delete</a>
-
                             </td>
+                           @endcan
                         </tr>
                     @endforeach
                 </tbody>
             </table>
             <div class="my-3">
                 {{ $roles->links() }}
-
             </div>
-
-
         </div>
     </div>
     <x-slot name="script">

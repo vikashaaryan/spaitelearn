@@ -7,8 +7,23 @@ use Illuminate\Support\Facades\Validator;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
-class RoleController extends Controller
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
+
+
+class RoleController extends Controller implements HasMiddleware
 {
+
+    
+     public static function middleware()
+    {
+        return [
+            new Middleware('permission:view roles', ['only' => ['index']]),
+            new Middleware('permission:create roles', ['only' => ['create']]),
+            new Middleware('permission:edit roles', ['only' => ['edit']]),
+            new Middleware('permission:delete roles', ['only' => ['destroy']]),
+        ];
+    }
     public function index()
     {
         $roles = Role::orderBy('name', 'asc')->paginate(10);

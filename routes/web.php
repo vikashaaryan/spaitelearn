@@ -4,6 +4,7 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -43,6 +44,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/article/{id}/edit',[ArticleController::class,'edit'])->name('articles.edit');
     Route::post('/article/{id}',[ArticleController::class,'update'])->name('articles.update');
     Route::delete('/article',[ArticleController::class,'destroy'])->name('articles.destroy');
+
+    // Users routes
+    Route::get('/users/list', [UserController::class, 'index'])->name('users.index'); 
+    Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::post('/users/{id}', [UserController::class, 'update'])->name('users.update');
+    // Route::delete('/users', [UserController::class, '
 
 });
 
